@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense & Task Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-container">
+        <div class="login-card">
+            <div class="login-logo">
+                <i class="fas fa-wallet"></i>
+                <h1>Expense & Task Hub</h1>
+            </div>
+            
+            <div class="login-toggle">
+                <button type="button" id="btn-login" class="toggle-btn active" onclick="showForm('login')">Sign In</button>
+                <button type="button" id="btn-signup" class="toggle-btn" onclick="showForm('signup')">Sign Up</button>
+            </div>
+            
+            <!-- Sign In Form -->
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="login-username" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn-primary">Sign In</button>
+                <p class="error-msg" id="login-error"></p>
+            </form>
+            
+            <!-- Sign Up Form -->
+            <form id="signup-form" class="auth-form" style="display: none;">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="signup-username" placeholder="Choose username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signup-password" placeholder="Choose password" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="signup-confirm" placeholder="Confirm password" required>
+                </div>
+                <button type="submit" class="btn-primary">Create Account</button>
+                <p class="error-msg" id="signup-error"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Settings Screen (After Sign Up) -->
+    <div id="settings-screen" class="login-container" style="display: none;">
+        <div class="login-card">
+            <div class="login-logo">
+                <i class="fas fa-globe"></i>
+                <h1>Setup Account</h1>
+            </div>
+            <p>Welcome <span id="new-user-name" style="color: var(--primary); font-weight: bold;"></span>!</p>
+            <p style="margin-bottom: 20px; color: var(--text-secondary);">Choose your preferences</p>
+            
+            <div class="form-group">
+                <label>Language</label>
+                <select id="language-select">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="zh">中文</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Country / Currency</label>
+                <select id="country-select">
+                    <option value="us">🇺🇸 USA ($)</option>
+                    <option value="gb">🇬🇧 UK (£)</option>
+                    <option value="in">🇮🇳 India (₹)</option>
+                    <option value="eu">🇪🇺 Euro (€)</option>
+                    <option value="jp">🇯🇵 Japan (¥)</option>
+                    <option value="cn">🇨🇳 China (¥)</option>
+                    <option value="ca">🇨🇦 Canada ($)</option>
+                    <option value="au">🇦🇺 Australia ($)</option>
+                </select>
+            </div>
+            
+            <button id="save-settings-btn" class="btn-primary">Get Started</button>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="app-container" style="display: none;">
+        <header>
+            <div class="logo">
+                <i class="fas fa-wallet"></i>
+                <span>Expense & Task Hub</span>
+            </div>
+            <div class="header-right">
+                <span id="currency-badge">USD $</span>
+                <button id="theme-toggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="logout-btn" class="logout-btn" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="expense">
+                <i class="fas fa-chart-pie"></i> <span data-i18n="tabs.expenses">Expenses</span>
+            </button>
+            <button class="tab-btn" data-tab="task">
+                <i class="fas fa-tasks"></i> <span data-i18n="tabs.tasks">Tasks</span>
+            </button>
+        </div>
+
+        <!-- Expense Section -->
+        <section id="expense-section" class="tab-content active">
+            <div class="card form-card">
+                <h3 data-i18n="expense.addnew">Add New Expense</h3>
+                <form id="expense-form">
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <div class="voice-input-container">
+                            <input type="number" id="expense-amount" placeholder="Amount" required>
+                            <button type="button" class="voice-btn" onclick="startVoice('expense-amount', 'number')">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <div class="voice-input-container">
+                            <input type="text" id="expense-desc" placeholder="Description" required>
+                            <button type="button" class="voice-btn" onclick="startVoice('expense-desc', 'text')">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <select id="expense-category" required>
+                            <option value="">Select Category</option>
+                            <option value="food">🍔 Food</option>
+                            <option value="transport">🚌 Transport</option>
+                            <option value="shopping">🛍️ Shopping</option>
+                            <option value="bills">📄 Bills</option>
+                            <option value="entertainment">🎬 Entertainment</option>
+                            <option value="health">💊 Health</option>
+                            <option value="other">📦 Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="date" id="expense-date" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Expense</button>
+                </form>
+            </div>
+
+            <div class="summary-cards">
+                <div class="card summary-card">
+                    <div class="summary-icon income">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <div class="summary-info">
+                        <span>Total Spent</span>
+                        <h2 id="total-expenses">$0</h2>
+                    </div>
+                </div>
+                <div class="card summary-card">
+                    <div class="summary-icon count">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <div class="summary-info">
+                        <span>Transactions</span>
+                        <h2 id="total-transactions">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card list-card">
+                <h3>Recent Expenses</h3>
+                <div class="filter-group">
+                    <select id="expense-filter">
+                        <option value="all">All Categories</option>
+                        <option value="food">🍔 Food</option>
+                        <option value="transport">🚌 Transport</option>
+                        <option value="shopping">🛍️ Shopping</option>
+                        <option value="bills">📄 Bills</option>
+                        <option value="entertainment">🎬 Entertainment</option>
+                        <option value="health">💊 Health</option>
+                        <option value="other">📦 Other</option>
+                    </select>
+                </div>
+                <ul id="expense-list" class="item-list"></ul>
+                <p id="no-expenses" class="empty-message">No expenses yet!</p>
+            </div>
+        </section>
+
+        <!-- Task Section -->
+        <section id="task-section" class="tab-content">
+            <div class="card form-card">
+                <h3 data-i18n="task.addnew">Add New Task</h3>
+                <form id="task-form">
+                    <div class="form-group">
+                        <label>Task Title</label>
+                        <div class="voice-input-container">
+                            <input type="text" id="task-title" placeholder="Task Title" required>
+                            <button type="button" class="voice-btn" onclick="startVoice('task-title', 'text')">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <select id="task-priority" required>
+                            <option value="">Select Priority</option>
+                            <option value="low">🟢 Low</option>
+                            <option value="medium">🟡 Medium</option>
+                            <option value="high">🔴 High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="date" id="task-date" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Task</button>
+                </form>
+            </div>
+
+            <div class="summary-cards">
+                <div class="card summary-card">
+                    <div class="summary-icon pending">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="summary-info">
+                        <span>Pending</span>
+                        <h2 id="pending-tasks">0</h2>
+                    </div>
+                </div>
+                <div class="card summary-card">
+                    <div class="summary-icon completed">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="summary-info">
+                        <span>Completed</span>
+                        <h2 id="completed-tasks">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card list-card">
+                <h3>Your Tasks</h3>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+                <ul id="task-list" class="item-list"></ul>
+                <p id="no-tasks" class="empty-message">No tasks yet!</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Built with 💻 by <strong>Your Name</strong></p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
